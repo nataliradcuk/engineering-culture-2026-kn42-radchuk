@@ -1,5 +1,7 @@
 # Трекер спільних витрат (Shared Expense Tracker)
 
+[![CI](https://github.com/nataliradcuk/engineering-culture-2026-kn42-radchuk/actions/workflows/ci.yml/badge.svg)](https://github.com/nataliradcuk/engineering-culture-2026-kn42-radchuk/actions/workflows/ci.yml)
+
 ## Опис проєкту
 
 Трекер спільних витрат - це вебсервіс для обліку витрат під час подорожей, зустрічей та інших спільних заходів. Він призначений для друзів, студентів та невеликих груп людей, які мають спільні витрати.
