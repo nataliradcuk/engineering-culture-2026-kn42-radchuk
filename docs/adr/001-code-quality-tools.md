@@ -38,4 +38,4 @@
 
 ## Реалізація
 
-Pull Request: [#10](https://github.com/nataliradchuk/engineering-culture-2026-kn42-radchuk/pull/10)
+Pull Request: [#10](https://github.com/nataliradcuk/engineering-culture-2026-kn42-radchuk/pull/10)

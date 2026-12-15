@@ -39,6 +39,6 @@
 
 ## Реалізація
 
-Issue: [#11](https://github.com/nataliradchuk/engineering-culture-2026-kn42-radchuk/issues/11)
+Issue: [#11](https://github.com/nataliradcuk/engineering-culture-2026-kn42-radchuk/issues/11)
 
-Pull Request: [#12](https://github.com/nataliradchuk/engineering-culture-2026-kn42-radchuk/pull/12)
+Pull Request: [#12](https://github.com/nataliradcuk/engineering-culture-2026-kn42-radchuk/pull/12)
