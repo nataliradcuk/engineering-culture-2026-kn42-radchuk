@@ -51,6 +51,4 @@ def test_list_items_without_status_filter():
 
     assert response.status_code == 200
     assert len(response.json()) == 3
-    assert {item["status"] for item in response.json()} == {
-        "done", "new", "in_progress"
-    }
+    assert {item["status"] for item in response.json()} == {"done", "new", "in_progress"}
