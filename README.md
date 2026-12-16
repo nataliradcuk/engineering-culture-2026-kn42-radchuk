@@ -117,3 +117,15 @@ cp .env.example .env
 ## Правила розробки
 
 Усі зміни вносяться через окремі гілки та Pull Request. Детальні правила роботи над проєктом описані у файлі `CONTRIBUTING.md`.
+
+## Запуск з релізу
+
+Для запуску стабільної версії сервісу виконайте:
+
+    docker run --rm -p 8000:8000 ghcr.io/nataliradcuk/engineering-culture-2026-kn42-radchuk:v0.1.0
+
+Перевірка працездатності сервісу:
+
+    curl http://localhost:8000/health
+
+Документація API доступна за адресою http://localhost:8000/docs.
