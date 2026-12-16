@@ -11,3 +11,4 @@
 - [ADR 0002 — Рефакторинг](adr/0002-legacy-pricing-refactoring.md)
 - [ADR 0003 — Зберігання ключа доступу](adr/0003-environment-api-key.md)
 - [Runbook](runbook.md)
+- [Onboarding](onboarding.md)
