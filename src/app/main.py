@@ -114,6 +114,12 @@ def get_item(item_id: int) -> Item:
     return item
 
 
+@app.delete("/items/{item_id}", status_code=204)
+def delete_item(item_id: int) -> None:
+    if not storage.delete(item_id):
+        raise HTTPException(status_code=404, detail="Запис не знайдено")
+
+
 @app.get("/metrics")
 def metrics() -> dict:
     """Поточні метрики сервісу."""
