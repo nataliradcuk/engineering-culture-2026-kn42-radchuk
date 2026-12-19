@@ -73,9 +73,11 @@ docker stop release-fixed
 
 Команди діагностики:
 
-    curl -s http://127.0.0.1:8000/metrics
-    grep '"status": 500' incident.log
-    grep 'ZeroDivisionError' incident.log
+```bash
+curl -s http://127.0.0.1:8000/metrics
+grep '"status": 500' incident.log
+grep 'ZeroDivisionError' incident.log
+```
 
 ### Відновлення
 
@@ -90,8 +92,10 @@ docker stop release-fixed
 
 Команди перевірки:
 
-    python tools/healthcheck.py http://127.0.0.1:8000
-    python tools/load.py --seconds 120
+```bash
+python tools/healthcheck.py http://127.0.0.1:8000
+python tools/load.py --seconds 120
+```
 
 Критерії відновлення:
 
