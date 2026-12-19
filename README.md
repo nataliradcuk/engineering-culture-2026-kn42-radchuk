@@ -26,13 +26,13 @@
 ~~~bash
 git clone https://github.com/nataliradcuk/engineering-culture-2026-kn42-radchuk.git
 cd engineering-culture-2026-kn42-radchuk
-cp .env.example .env
-APP_ENV=local make run
+sed 's/^APP_ENV=$/APP_ENV=local/' .env.example > .env
+make run
 ~~~
 
 Під час першого запуску автоматично створюється .venv та встановлюються залежності.
 
-У GitHub Codespaces клонувати репозиторій повторно не потрібно.
+Якщо ви відкрили Codespace саме цього репозиторію, повторно клонувати його не потрібно. Почніть зі створення файлу .env за командою вище та виконайте make run.
 
 У другому терміналі перевірте стан сервісу:
 
@@ -40,11 +40,56 @@ APP_ENV=local make run
 curl http://127.0.0.1:8000/health
 ~~~
 
-Очікувана відповідь містить "status":"ok" та версію сервісу.
+Очікувана відповідь:
+
+~~~json
+{"status":"ok","version":"0.1.1"}
+~~~
 
 Документація API: http://127.0.0.1:8000/docs
 
 Для зупинки локального сервісу натисніть Ctrl+C.
+
+### Ендпойнти API
+
+| Метод | Ендпойнт | Призначення |
+| --- | --- | --- |
+| GET | `/health` | Перевірка стану сервісу |
+| GET | `/items` | Перегляд списку записів |
+| POST | `/items` | Створення нового запису |
+| GET | `/items/{item_id}` | Перегляд запису за ID |
+| GET | `/summary` | Захищене внутрішнє зведення |
+
+Приклад створення першого запису про витрату:
+
+~~~bash
+curl -i -X POST http://127.0.0.1:8000/items \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Спільна вечеря","description":"Витрати на вечерю","status":"new"}'
+~~~
+
+Очікуваний HTTP-статус: `201 Created`.
+Відповідь містить title, description, status, id та created_at.
+
+Допустимі статуси: `new`, `in_progress`, `done`.
+
+Фільтрація за статусом:
+
+~~~bash
+curl "http://127.0.0.1:8000/items?status=new"
+~~~
+
+Сортування від найновіших записів:
+
+~~~bash
+curl "http://127.0.0.1:8000/items?sort=-created_at"
+~~~
+
+Сортування від найстаріших записів:
+
+~~~bash
+curl "http://127.0.0.1:8000/items?sort=created_at"
+~~~
 
 ### Запуск опублікованого релізу
 
