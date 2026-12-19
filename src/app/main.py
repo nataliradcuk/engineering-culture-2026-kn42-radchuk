@@ -10,6 +10,7 @@ from app import __version__
 from app.config import settings
 from app.models import Item, ItemCreate, ItemStatus
 from app.observability import get_metrics, log_event, record_request
+from app.reports import router as reports_router
 from app.storage import storage
 from app.summary import router as summary_router
 
@@ -21,6 +22,7 @@ log_event(
     environment=settings.app_env,
 )
 app.include_router(summary_router)
+app.include_router(reports_router)
 
 
 @app.middleware("http")
@@ -110,6 +112,12 @@ def get_item(item_id: int) -> Item:
     if item is None:
         raise HTTPException(status_code=404, detail="Запис не знайдено")
     return item
+
+
+@app.delete("/items/{item_id}", status_code=204)
+def delete_item(item_id: int) -> None:
+    if not storage.delete(item_id):
+        raise HTTPException(status_code=404, detail="Запис не знайдено")
 
 
 @app.get("/metrics")
