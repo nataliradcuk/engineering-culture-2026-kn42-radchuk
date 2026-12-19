@@ -12,3 +12,5 @@
 - [ADR 0003 — Зберігання ключа доступу](adr/0003-environment-api-key.md)
 - [Runbook](runbook.md)
 - [Onboarding](onboarding.md)
+
+- [SLI, SLO та Error Budget](slo.md)
